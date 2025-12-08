@@ -21,5 +21,25 @@ df = df[df["Price"]>0]
 df = df.dropna(subset=["Quantity"])
 df = df[df["Quantity"]>0]
 
-#CoPilot Code
+#Copilot Code
 
+#this should clean all names in column by removing whitespace and also converting all names to a standarized format
+def clean_column_names(df):
+    df.columns = df.columns.str.strip().str.title()
+    return df
+
+#copilot did not use clean_column_names function so I will apply it here
+df = clean_column_names(df)
+
+#this should remove all rows with invalid price or quantity values as they are not able to be used for analysis
+def remove_invalid_rows(df):
+    df = df.dropna(subset=["Price", "Quantity"])
+    df = df[(df["Price"]>0) & (df["Quantity"]>0)]
+    return df
+
+#again copilot did not use remove_invalid_rows function so I will apply it here
+df = remove_invalid_rows(df)
+
+
+ 
+    
