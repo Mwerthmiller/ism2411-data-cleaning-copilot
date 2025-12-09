@@ -1,27 +1,31 @@
 #import pandas
 import pandas as pd 
 
-#load sales_data_raw 
-df = pd.read_csv("data/raw/sales_data_raw.csv")
-
 #Copilot Code
 
 #this should clean all names in column by removing whitespace and also converting all names to a standarized format
 def clean_column_names(df):
-    df.columns = df.columns.str.strip().str.title()
+    df.columns = df.columns.str.strip().str.lower()
     return df
-
-#copilot did not use clean_column_names function so I will apply it here
-df = clean_column_names(df)
+#Copilot orginally used title case but I change it to lower case so that people would not run into errors if they used wrong capitalization
 
 #this should remove all rows with invalid price or quantity values as they are not able to be used for analysis
 def remove_invalid_rows(df):
-    df = df.dropna(subset=["Price", "Quantity"])
     df = df[(df["Price"]>0) & (df["Quantity"]>0)]
     return df
+#I removed extra section (df.dropna(subset=["Price", "Quantity"])) since it will be used in handle_missing_values
 
-#again copilot did not use remove_invalid_rows function so I will apply it here
-df = remove_invalid_rows(df)
+#this should handle missing values by dropping rows with missing information
+def handle_missing_values(df):
+    df = df.dropna(subset=["Price", "Quantity"])
+    return df
+#changed df.dropna to (df.dropna(subset=["Price", "Quantity"])
+
+#this function will load the data
+def load_data(file_path):
+    df = pd.read_csv(file_path)
+    return df
+
 
 #run and test script
 if __name__ == "__main__":
