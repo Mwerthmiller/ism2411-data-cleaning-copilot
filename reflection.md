@@ -1,0 +1,7 @@
+What Copilot generated: Most of the functions were created with the help of Copilot. I had originallly had my own code but realized that is was messing up the overall code when trying to run because it was duplicated. Copilot helped me to merge these and create code for the functions needed. 
+
+What changes did you make to Copilot’s code (renaming variables, changing logic, simplifying steps)? Why were those changes needed? I mainly just simplified some of its code and fixed some errors in its names. I also changed some logic for instance changing title case to lower case. 
+
+What you learned: I learned that Copilot is a very powerful tool to assist in creating codes and that while its not perfect with the right guidance it can help making coding much faster. 
+
+What did you learn about data cleaning in Python and about using Copilot as a tool (strengths and limitations)? Include at least one specific example. Copilot was strong when it came to initial coding structure but it seemed limitated in knowing its mistakes nad fixing them. For instance, I was having problems with the code not running because we called a function twice. I had to go through the code myself and figure this out to fix the issue. 
