@@ -1,0 +1,1 @@
+This code fixes data that may be messy or inconsistent. You will need Python to run it. Once you have python donwloaded simply upload you csv file with your data and it will fix it removing whitespace, fixing errors, and deleting invalid values. 
